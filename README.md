@@ -1,244 +1,47 @@
-\# Network Device Inventory Scanner
+# Network Device Inventory Scanner
 
+A PowerShell toolkit for authorized IPv4 subnet discovery, hostname resolution, and CSV inventory reporting on Windows.
 
+## What it demonstrates
 
-PowerShell-based network inventory and device discovery toolkit designed for subnet scanning, host detection, endpoint visibility, diagnostics, and infrastructure auditing.
+- ICMP reachability checks across a sample /24 subnet
+- Reverse hostname resolution with an "Unknown" fallback
+- CSV reporting for IP address, hostname, and online status
+- PowerShell-native automation for lightweight infrastructure visibility
 
+## Repository layout
 
+- `scripts/NetworkScanner.ps1` - scanner implementation
+- `reports/` - generated CSV reports
+- `README.md` - usage and scope documentation
 
-\---
+## Usage
 
-
-
-\# Overview
-
-
-
-This project automates network discovery and infrastructure visibility for Windows-based environments.
-
-
-
-The scanner performs:
-
-
-
-\* Live host detection
-
-\* ICMP ping sweeps
-
-\* Hostname resolution
-
-\* Endpoint inventory generation
-
-\* CSV reporting
-
-\* Infrastructure diagnostics
-
-
-
-Designed for:
-
-
-
-\* IT Operations
-
-\* Infrastructure Engineering
-
-\* Network Administration
-
-\* Cybersecurity Foundations
-
-\* Endpoint Visibility
-
-
-
-\---
-
-
-
-\# Features
-
-
-
-\* Automated subnet scanning
-
-\* Live device discovery
-
-\* Hostname resolution
-
-\* CSV inventory export
-
-\* PowerShell-native automation
-
-\* Lightweight infrastructure auditing
-
-\* Endpoint visibility reporting
-
-
-
-\---
-
-
-
-\# Project Structure
-
-
-
-```text
-
-network-device-inventory-scanner/
-
-│
-
-├── scripts/
-
-│   └── NetworkScanner.ps1
-
-│
-
-├── reports/
-
-│   └── CSV scan reports
-
-│
-
-└── README.md
-
-```
-
-
-
-\---
-
-
-
-\# Example Scan Output
-
-
-
-The scanner identifies:
-
-
-
-\* IP Address
-
-\* Hostname
-
-\* Online Status
-
-
-
-Example:
-
-
+1. Open `scripts/NetworkScanner.ps1` and review the sample $Subnet and $OutputFile values.
+2. Run the script only against a network you own or are explicitly authorized to assess:
 
 ```powershell
-
-192.168.1.1     Online
-
-192.168.1.4     SERVER
-
-192.168.1.53    DESKTOP-0PDRCU7
-
+& .\scripts\NetworkScanner.ps1
 ```
 
+3. Review the generated CSV in `reports/`.
 
+The checked-in subnet and output path are examples. Replace them for your lab or approved test environment, and do not commit real hostnames, addresses, or scan reports.
 
-\---
+## Safety and scope
 
+- Use only with written authorization for the target network.
+- The script uses ICMP reachability checks and DNS hostname resolution; it is not a port scanner or vulnerability scanner.
+- Treat generated reports as operational data and sanitize them before sharing publicly.
 
+## Planned enhancements
 
-\# Technologies Used
+- MAC address and vendor lookup
+- Port scanning for approved test environments
+- HTML dashboard reporting
+- Multi-subnet and scheduled scans
+- Network topology mapping and centralized reporting
 
+## License
 
-
-\* PowerShell
-
-\* Windows 11
-
-\* Git
-
-\* GitHub
-
-\* ICMP / Ping Sweeps
-
-\* CSV Reporting
-
-
-
-\---
-
-
-
-\# Operational Goals
-
-
-
-This project focuses on:
-
-
-
-\* Network visibility
-
-\* Endpoint inventory
-
-\* Infrastructure auditing
-
-\* Lightweight diagnostics
-
-\* Automation-first workflows
-
-\* Operational standardization
-
-
-
-\---
-
-
-
-\# Future Improvements
-
-
-
-Planned future enhancements:
-
-
-
-\* MAC address collection
-
-\* Vendor lookup
-
-\* Port scanning
-
-\* HTML dashboard reporting
-
-\* Multi-subnet scanning
-
-\* Scheduled scans
-
-\* Network topology mapping
-
-\* Device fingerprinting
-
-\* SIEM integration
-
-\* Centralized reporting
-
-
-
-\---
-
-
-
-\# Author
-
-
-
-Julio Matos
-
-
-
-IT Operations | Infrastructure | Automation | Cybersecurity
-
-
-
+MIT
